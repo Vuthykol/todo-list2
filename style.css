@@ -1,0 +1,166 @@
+
+*{
+    margin: 0;
+    padding: 0;
+    font-family: sans-serif;
+    box-sizing: border-box;
+}
+.container{
+   width: 100%;
+   background: linear-gradient(135deg, #153677, #4e085f);
+   min-height: 100vh;
+   padding: 10px;
+}
+.todo-app{
+    width: 50%;
+    min-width: 100px;
+    background-color: #fff;
+    margin: 100px auto 20px;
+    padding: 40px 30px 70px;
+    border-radius: 10px;
+}
+
+.todo-app h2{
+    color: #002765;
+    display: flex;
+    align-items: center;
+    margin-bottom: 20px;
+}
+
+.todo-app img{
+    width: 30px;
+    margin-left: 10px
+
+}
+
+.row{
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: #edeef0;
+    border-radius: 10px ;
+    padding-left: 20px;
+    margin-bottom: 25px;
+}
+
+input{
+    flex: 1;
+    border: none;
+    outline: none;
+    background: transparent;
+    padding: 10px;
+    font-size: 16px;
+}
+button{
+     border: none;
+     outline: none;
+     padding: 16px 50px;
+     border-radius: 15px;
+     background: #ff5945;
+     color: #fff;
+     font-size: 16px;
+     cursor: pointer;
+     
+}
+ul li{
+    list-style-type: none;
+    font-size: 17px;
+    padding: 12px 8px 12px 45px;
+    user-select: none;
+    cursor: pointer;
+    position: relative;
+    align-items: center;
+}
+
+ul li::before {
+    content: "";
+    position: absolute;
+    height: 28px;
+    width: 28px;
+    
+    background-image: url("https://cdn4.iconfinder.com/data/icons/email-ui-2/32/unselect-512.png"); /* works reliably */
+    background-size: cover;
+    background-position: center;
+    top: 12px;
+    left: 8px;
+}
+
+
+ul li.checked{
+    color: #555;
+    text-decoration: line-through;
+}
+
+ul li.checked::before{
+    background-image: url(https://cdn0.iconfinder.com/data/icons/basic-web-ui-elements/250/check_square-1024.png);
+}
+
+ul li span{
+    position: absolute;
+    right: 0;
+    top: 5px;
+    width: 40px;
+    height: 40px;
+    font-size: 22px;
+    color: #555;
+    line-height: 40px;
+    text-align: center;
+}
+ul li span:hover{
+    background: #edeef0;
+}
+
+/* For tablets and small laptops */
+@media (max-width: 1024px) {
+    .todo-app {
+        width: 70%;       /* take more space on smaller screens */
+        padding: 30px 20px 60px;
+    }
+
+    button {
+        padding: 14px 30px;  /* smaller button */
+        font-size: 14px;
+    }
+}
+
+/* For phones */
+@media (max-width: 600px) {
+    .todo-app {
+        width: 90%;       /* almost full screen */
+        margin: 50px auto 20px;
+        padding: 20px 15px 50px;
+    }
+
+    h2 {
+        font-size: 20px;
+    }
+
+    input {
+        font-size: 14px;
+        padding: 8px;
+    }
+
+    button {
+        padding: 10px 20px;
+        font-size: 14px;
+        border-radius: 10px;
+    }
+
+    ul li {
+        font-size: 15px;
+        padding: 10px 8px 10px 40px; /* less padding */
+    }
+
+    ul li::before {
+        height: 18px;
+        width: 18px;
+        left: 12px;
+    }
+
+    ul li span {
+        width: 30px;
+        height: 30px;
+        font-size: 18px;
+        line-height: 30px;
+    }
+}
